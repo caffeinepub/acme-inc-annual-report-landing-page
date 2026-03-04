@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+
+    /* ACME Inc. Color Palette */
+    --dark-bg: 0.21 0.15 195; /* #003135 - Dark background */
+    --accent-teal: 0.63 0.15 195; /* #0FA4AF - Accent Teal */
+    --deep-blue: 0.29 0.15 195; /* #024950 - Deep blue */
+    --contrast-highlight: 0.48 0.12 25; /* #964734 - Contrast highlight */
+    --light-accent: 0.87 0.08 195; /* #AFDDE5 - Light background element/accent */
+
+    /* Base theme colors using ACME palette */
+    --background: 0.45 0.22 25;
+    --foreground: 0.87 0.08 195;
+    --card: 0.29 0.15 195;
+    --card-foreground: 0.87 0.08 195;
+    --popover: 0.29 0.15 195;
+    --popover-foreground: 0.87 0.08 195;
+    --primary: 0.63 0.15 195;
+    --primary-foreground: 0.21 0.15 195;
+    --secondary: 0.29 0.15 195;
+    --secondary-foreground: 0.87 0.08 195;
+    --muted: 0.29 0.15 195;
+    --muted-foreground: 0.7 0.1 195;
+    --accent: 0.63 0.15 195;
+    --accent-foreground: 0.21 0.15 195;
+    --destructive: 0.48 0.12 25;
+    --destructive-foreground: 0.87 0.08 195;
+    --border: 0.63 0.15 195 / 30%;
+    --input: 0.63 0.15 195 / 30%;
+    --ring: 0.63 0.15 195;
+    --chart-1: 0.63 0.15 195;
+    --chart-2: 0.48 0.12 25;
+    --chart-3: 0.87 0.08 195;
+    --chart-4: 0.29 0.15 195;
+    --chart-5: 0.21 0.15 195;
+  }
+
+  .dark {
+    --background: 0.45 0.22 25;
+    --foreground: 0.87 0.08 195;
+    --card: 0.29 0.15 195;
+    --card-foreground: 0.87 0.08 195;
+    --popover: 0.29 0.15 195;
+    --popover-foreground: 0.87 0.08 195;
+    --primary: 0.63 0.15 195;
+    --primary-foreground: 0.21 0.15 195;
+    --secondary: 0.29 0.15 195;
+    --secondary-foreground: 0.87 0.08 195;
+    --muted: 0.29 0.15 195;
+    --muted-foreground: 0.7 0.1 195;
+    --accent: 0.63 0.15 195;
+    --accent-foreground: 0.21 0.15 195;
+    --destructive: 0.48 0.12 25;
+    --destructive-foreground: 0.87 0.08 195;
+    --border: 0.63 0.15 195 / 30%;
+    --input: 0.63 0.15 195 / 30%;
+    --ring: 0.63 0.15 195;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "Roboto", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .animate-delay-1000 {
+    animation-delay: 1000ms;
+  }
+}
+
+/* Smooth scrolling with offset for fixed headers */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(var(--dark-bg));
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--accent-teal));
+  border-radius: 6px;
+  border: 2px solid oklch(var(--dark-bg));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(var(--light-accent));
+}
+
+/* Focus visible styles for accessibility */
+*:focus-visible {
+  outline: 2px solid oklch(var(--accent-teal));
+  outline-offset: 2px;
+}
+
+/* Smooth transitions for interactive elements */
+a,
+button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
